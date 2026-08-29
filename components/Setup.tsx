@@ -1,6 +1,6 @@
 "use client";
 
-import { CATEGORIAS } from "@/lib/words";
+import { CATEGORIAS, DEFAULT_CATEGORIAS } from "@/lib/words";
 import {
   Config,
   MAX_JUGADORES,
@@ -49,6 +49,11 @@ export default function Setup({ config, setConfig, onJugar }: Props) {
   }
 
   function toggleCategoria(id: string) {
+    // Con todas prendidas, el primer toque significa "quiero jugar solo con esta".
+    if (config.categorias.length === CATEGORIAS.length) {
+      setConfig({ ...config, categorias: [id] });
+      return;
+    }
     const activa = config.categorias.includes(id);
     const categorias = activa
       ? config.categorias.filter((c) => c !== id)
@@ -157,9 +162,21 @@ export default function Setup({ config, setConfig, onJugar }: Props) {
       </section>
 
       <section className="rounded-3xl bg-white/5 p-4 ring-1 ring-white/10">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-tenue">
-          Categorías
-        </h2>
+        <div className="mb-1 flex items-center justify-between">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-tenue">
+            Categorías ({config.categorias.length} de {CATEGORIAS.length})
+          </h2>
+          <button
+            onClick={() => setConfig({ ...config, categorias: DEFAULT_CATEGORIAS })}
+            disabled={config.categorias.length === CATEGORIAS.length}
+            className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/10 disabled:opacity-30"
+          >
+            Todas
+          </button>
+        </div>
+        <p className="mb-3 text-xs text-tenue">
+          Tocá una para jugar solo con esa. Después sumás o sacás las que quieras.
+        </p>
         <div className="flex flex-wrap gap-2">
           {CATEGORIAS.map((c) => {
             const activa = config.categorias.includes(c.id);
@@ -170,9 +187,10 @@ export default function Setup({ config, setConfig, onJugar }: Props) {
                 className={`rounded-full px-4 py-2 text-sm font-semibold ring-1 transition ${
                   activa
                     ? "bg-violeta text-white ring-violeta-claro"
-                    : "bg-black/30 text-tenue ring-white/10"
+                    : "bg-black/40 text-tenue opacity-45 ring-white/5"
                 }`}
               >
+                {activa ? "✓ " : ""}
                 {c.emoji} {c.nombre}
               </button>
             );
@@ -201,24 +219,24 @@ export default function Setup({ config, setConfig, onJugar }: Props) {
         </div>
         <label className="flex items-center justify-between gap-3">
           <span className="text-sm">
-            El impostor ve la categoría
+            Darle pistas al impostor
             <span className="block text-xs text-tenue">
-              Le da una pista para poder chamuyar
+              Ve la categoría y dos pistas de la palabra
             </span>
           </span>
           <button
             role="switch"
-            aria-checked={config.pistaCategoria}
+            aria-checked={config.pistas}
             onClick={() =>
-              setConfig({ ...config, pistaCategoria: !config.pistaCategoria })
+              setConfig({ ...config, pistas: !config.pistas })
             }
             className={`relative h-8 w-14 shrink-0 rounded-full transition ${
-              config.pistaCategoria ? "bg-violeta" : "bg-black/40"
+              config.pistas ? "bg-violeta" : "bg-black/40"
             }`}
           >
             <span
               className={`absolute top-1 h-6 w-6 rounded-full bg-white transition-all ${
-                config.pistaCategoria ? "left-7" : "left-1"
+                config.pistas ? "left-7" : "left-1"
               }`}
             />
           </button>

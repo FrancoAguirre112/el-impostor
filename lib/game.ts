@@ -4,12 +4,13 @@ export type Config = {
   jugadores: string[];
   impostores: number;
   categorias: string[];
-  pistaCategoria: boolean;
+  pistas: boolean;
   duracionMin: number;
 };
 
 export type Ronda = {
   palabra: string;
+  pistas: [string, string];
   categoriaId: string;
   categoriaNombre: string;
   categoriaEmoji: string;
@@ -21,7 +22,7 @@ export const CONFIG_DEFAULT: Config = {
   jugadores: ["Jugador 1", "Jugador 2", "Jugador 3", "Jugador 4"],
   impostores: 1,
   categorias: DEFAULT_CATEGORIAS,
-  pistaCategoria: true,
+  pistas: true,
   duracionMin: 5,
 };
 
@@ -50,11 +51,11 @@ export function crearRonda(config: Config, palabraAnterior?: string): Ronda {
   const pool = activas.length ? activas : CATEGORIAS;
   const cat = elegir(pool);
 
-  let palabra = elegir(cat.palabras);
+  let entrada = elegir(cat.palabras);
   if (palabraAnterior && cat.palabras.length > 1) {
     let intentos = 0;
-    while (palabra === palabraAnterior && intentos < 10) {
-      palabra = elegir(cat.palabras);
+    while (entrada.palabra === palabraAnterior && intentos < 10) {
+      entrada = elegir(cat.palabras);
       intentos++;
     }
   }
@@ -69,7 +70,8 @@ export function crearRonda(config: Config, palabraAnterior?: string): Ronda {
   ).slice(0, cantImpostores);
 
   return {
-    palabra,
+    palabra: entrada.palabra,
+    pistas: entrada.pistas,
     categoriaId: cat.id,
     categoriaNombre: cat.nombre,
     categoriaEmoji: cat.emoji,
@@ -110,10 +112,10 @@ export function leerConfig(): Config {
         maxImpostores(jugadores.length)
       ),
       categorias: categorias.length ? categorias : CONFIG_DEFAULT.categorias,
-      pistaCategoria:
-        typeof parsed.pistaCategoria === "boolean"
-          ? parsed.pistaCategoria
-          : CONFIG_DEFAULT.pistaCategoria,
+      pistas:
+        typeof parsed.pistas === "boolean"
+          ? parsed.pistas
+          : CONFIG_DEFAULT.pistas,
       duracionMin:
         typeof parsed.duracionMin === "number"
           ? parsed.duracionMin

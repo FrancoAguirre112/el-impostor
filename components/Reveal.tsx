@@ -117,10 +117,25 @@ export default function Reveal({ config, ronda, indice, onSiguiente }: Props) {
               <p className="text-sm text-tenue">
                 No tenés la palabra. Chamuyá, escuchá y no te mandes ninguna.
               </p>
-              {config.pistaCategoria && (
-                <p className="mt-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
-                  Categoría: {ronda.categoriaEmoji} {ronda.categoriaNombre}
-                </p>
+              {config.pistas && (
+                <div className="mt-2 w-full max-w-xs rounded-2xl bg-black/30 p-4 ring-1 ring-white/10">
+                  <p className="text-xs font-bold uppercase tracking-widest text-tenue">
+                    Tus pistas
+                  </p>
+                  <p className="mt-2 text-sm font-semibold">
+                    {ronda.categoriaEmoji} {ronda.categoriaNombre}
+                  </p>
+                  <div className="mt-3 flex flex-col gap-2">
+                    {ronda.pistas.map((pista, n) => (
+                      <p
+                        key={n}
+                        className="rounded-xl bg-white/10 px-3 py-2 text-base font-bold"
+                      >
+                        {pista}
+                      </p>
+                    ))}
+                  </div>
+                </div>
               )}
             </>
           ) : (
