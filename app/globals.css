@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fondo: #0d0716;
+  --fondo-2: #1a0f2e;
+  --violeta: #7a3fb0;
+  --violeta-claro: #a56ee0;
+  --violeta-suave: #eee6f7;
+  --texto: #f3edfa;
+  --texto-tenue: #a493bd;
+  --peligro: #ff4d6d;
+  --ok: #35d39a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fondo: var(--fondo);
+  --color-fondo-2: var(--fondo-2);
+  --color-violeta: var(--violeta);
+  --color-violeta-claro: var(--violeta-claro);
+  --color-violeta-suave: var(--violeta-suave);
+  --color-texto: var(--texto);
+  --color-tenue: var(--texto-tenue);
+  --color-peligro: var(--peligro);
+  --color-ok: var(--ok);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #2a1450 0%, transparent 60%),
+    var(--fondo);
+  color: var(--texto);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sin-seleccion {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.safe {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes flecha {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}
+.flecha {
+  animation: flecha 1.4s ease-in-out infinite;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.aparecer {
+  animation: aparecer 0.25s ease-out both;
 }

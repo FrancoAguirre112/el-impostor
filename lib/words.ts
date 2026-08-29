@@ -1,0 +1,132 @@
+export type Categoria = {
+  id: string;
+  nombre: string;
+  emoji: string;
+  palabras: string[];
+};
+
+export const CATEGORIAS: Categoria[] = [
+  {
+    id: "morfi",
+    nombre: "Morfi",
+    emoji: "🍖",
+    palabras: [
+      "Asado", "Choripán", "Milanesa napolitana", "Fernet con coca", "Mate",
+      "Alfajor de maicena", "Empanada salteña", "Dulce de leche", "Facturas",
+      "Locro", "Provoleta", "Sánguche de miga", "Pizza de cancha", "Vermut",
+      "Papas con cheddar", "Tortilla de papa", "Bondiola", "Matambre a la pizza",
+      "Flan con dulce de leche", "Medialunas", "Tostado de jamón y queso",
+      "Ravioles del domingo", "Choripán con chimichurri", "Panchos",
+      "Helado del cartón", "Mondongo", "Puchero", "Vitel toné", "Pan dulce",
+      "Turrón", "Garrapiñada", "Chocolate Águila", "Mermelada de zapallo",
+      "Sopa Maggi", "Polenta", "Ñoquis del 29", "Criollitos", "Bizcochitos de grasa",
+      "Pebete", "Milanesa a caballo",
+    ],
+  },
+  {
+    id: "lugares",
+    nombre: "Lugares",
+    emoji: "📍",
+    palabras: [
+      "La cancha", "El kiosco de la esquina", "El bondi", "Mar del Plata",
+      "Bariloche", "El Obelisco", "La costanera", "La Bombonera", "El Monumental",
+      "El club de barrio", "El Tigre", "Cataratas del Iguazú", "Retiro",
+      "El chino de la vuelta", "La verdulería", "El shopping", "Carlos Paz",
+      "Gualeguaychú", "La cancha de paddle", "El telo", "La rotisería",
+      "La plaza del barrio", "El natatorio", "La quinta de un amigo",
+      "El pasillo del hospital público", "La terraza", "El garage",
+      "La casa de la abuela", "El Registro Civil", "La feria americana",
+      "El estacionamiento del súper", "Bariloche en el viaje de egresados",
+      "El cementerio de la Recoleta", "Puerto Madero", "La Boca",
+      "El subte en hora pico", "La ruta 2", "El peaje", "El camping",
+      "El balneario",
+    ],
+  },
+  {
+    id: "personajes",
+    nombre: "Personajes",
+    emoji: "🎭",
+    palabras: [
+      "Maradona", "Messi", "Mirtha Legrand", "Ricardo Fort", "Susana Giménez",
+      "Marcelo Tinelli", "Moria Casán", "Charly García", "Fito Páez",
+      "Diego Capusotto", "Guillermo Francella", "El Papa Francisco",
+      "Carlos Gardel", "Sandro", "Rodrigo", "L-Gante", "Bizarrap", "Wanda Nara",
+      "Ricardo Darín", "Pepe Argento", "El Dipy", "Marley", "Lali Espósito",
+      "Duki", "Coscu", "Migue Granados", "Alberto Olmedo", "Pachu y Pablo",
+      "Doña Rosa", "El Chavo del 8", "Tití Fernández", "Víctor Hugo Morales",
+      "Julio Grondona", "Gastón Edul", "Dibu Martínez", "Manu Ginóbili",
+      "Guillermo Vilas", "Nicolás Cage en Netflix", "La Renga", "Los Palmeras",
+    ],
+  },
+  {
+    id: "jerga",
+    nombre: "Jerga",
+    emoji: "🗣️",
+    palabras: [
+      "Quilombo", "Laburo", "Chamuyo", "Fiaca", "Bondi", "Mango", "Pilcha",
+      "Gede", "Chanta", "Ortiva", "Mufa", "Sanata", "Garca", "Bajón", "Zafar",
+      "Curtir", "Boludo", "Copado", "Mala leche", "Pucho", "Trucho", "Guita",
+      "Escabio", "Previa", "Joda", "Bardo", "Careta", "Ñeri", "Mina", "Pibe",
+      "Che", "Posta", "Zarpado", "Colgado", "Al pedo", "Ni ahí", "Fato",
+      "Manija", "Facha", "Rescatate",
+    ],
+  },
+  {
+    id: "objetos",
+    nombre: "Objetos",
+    emoji: "🧉",
+    palabras: [
+      "El termo", "La bombilla", "La pava eléctrica", "La garrafa",
+      "El ventilador de techo", "La cortina de tiras", "El mantel de hule",
+      "El sifón", "La heladera llena de imanes", "El bidet", "La SUBE",
+      "El DNI", "El billete de mil", "La reposera", "El colchón inflable",
+      "La parrilla", "El matafuego del auto", "La manguera", "El repasador",
+      "El secarropas", "La palangana", "El Rastrojero", "El control remoto",
+      "El calefón", "La zapatilla eléctrica", "El tuper", "La escoba",
+      "La bacha", "El buzón", "El monopatín eléctrico", "El estabilizador",
+      "La antena de TV", "El cassette", "El equipo de música", "La bolsita de bolsitas",
+      "El alargue", "El pasacalles", "La bolsa de carbón", "La caja de herramientas",
+      "El mate de calabaza",
+    ],
+  },
+  {
+    id: "situaciones",
+    nombre: "Situaciones",
+    emoji: "🎬",
+    palabras: [
+      "El asado del domingo", "Ir a buscar el pan", "Hacer la cola en el banco",
+      "El paro de colectivos", "El corte de luz en enero", "La inflación",
+      "La previa", "El cumpleaños de 15", "El casamiento",
+      "El partido de la Selección", "La mudanza", "El trámite en ANSES",
+      "La VTV", "El aguinaldo", "Las vacaciones en la costa",
+      "El examen de manejo", "La juntada", "El amigo invisible",
+      "El velorio", "La reunión de consorcio", "El primer día de clases",
+      "Sacar turno en el hospital", "Comprar dólares", "El acto del 25 de mayo",
+      "La cena de fin de año", "Poner el arbolito", "El bautismo",
+      "El viaje de egresados", "La ronda de mate en el laburo",
+      "Pedir factura A", "Cambiar la garrafa", "Cortar la calle",
+      "La cámara de seguridad del barrio", "El grupo de WhatsApp familiar",
+      "El sorteo de la lotería", "La final del Mundial", "El bautismo del auto nuevo",
+      "Rendir final en la facu", "El after office", "La revisación médica",
+    ],
+  },
+  {
+    id: "futbol",
+    nombre: "Fútbol",
+    emoji: "⚽",
+    palabras: [
+      "El caño", "La chilena", "El VAR", "El penal errado", "La hinchada",
+      "El superclásico", "El descenso", "El técnico", "El arquero",
+      "La Copa del Mundo", "La Mano de Dios", "El offside", "El córner",
+      "El picadito", "La pelota número 5", "El botín de aluminio",
+      "La camiseta suplente", "El relator", "El palo", "El linesman",
+      "La barra brava", "El nueve", "El caudillo del mediocampo", "El wing",
+      "La pretemporada", "El Bicho", "El clásico de barrio", "El fútbol 5",
+      "El tercer tiempo", "La libertadores", "El pase del año", "El banco de suplentes",
+      "El árbitro comprado", "La platea", "La popular", "El gol en contra",
+      "La tribuna vacía", "El hat-trick", "La Selección", "El torneo de la Liga",
+    ],
+  },
+];
+
+export const DEFAULT_CATEGORIAS = CATEGORIAS.map((c) => c.id);
